@@ -1,0 +1,287 @@
+# 使用: 修改下方镜像、域名和 Secret 占位值后执行 kubectl apply -f deploy/certloop.yaml
+# 白名单 RBAC：Secret 读写锁死在 resourceNames 显式名单上（按名字跨命名空间
+# 生效，不支持通配符）。新增域名证书时在 resourceNames 追加 Secret 名字后
+# 重新 apply。名单外 Secret 在 RBAC 层面不可读写，内部证书（default-certs、
+# k3s-serving 等）天然不可达。TLSStore 仅只读，永不改写平台绑定。
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: certloop
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: certloop-config
+  namespace: certloop
+data:
+  config.yaml: |
+    checkHour: 3
+    checkTZ: Asia/Shanghai
+    renewDays: 15
+    verifyWait: 30
+    port: 8080
+    deployType: k3s
+    discovery:
+      mode: auto
+      excludeSecrets:
+        - kube-system/k3s-serving
+      excludeDomains:
+        - "*.internal"
+      notifyDiff: true
+    # auto 模式下可为空；同 domain 的显式条目优先。
+    domains: []
+---
+# ── PEM 缓存 PVC（已启用）────────────────────────────────────────
+# 缓存卷由 PVC 提供而非 Pod 级 emptyDir：PEM 缓存跨 Pod 重建与发版保留，
+# "Secret 读取失败回退 PEM 缓存"的兜底在 Pod 生命周期之外仍然成立。
+# 未显式指定 storageClassName，使用集群默认 StorageClass（k3s 为 local-path）；
+# 如需更换存储后端，显式添加 storageClassName。不要同时保留两种 cache 卷。
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: certloop-cache
+  namespace: certloop
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 64Mi
+---
+# ── 凭据 Secret（有意不在清单内）────────────────────────────────────
+# certloop-secrets 由部署者手工创建，清单不携带占位模板——避免误 apply
+# 覆盖线上凭据。fresh 部署时执行：
+#   kubectl -n certloop create secret generic certloop-secrets \
+#     --from-literal=CERTD_API_URL=https://certd.example.com \
+#     --from-literal=CERTD_KEY_ID=<KEY_ID> \
+#     --from-literal=CERTD_KEY_SECRET=<KEY_SECRET> \
+#     --from-literal=CERTD_CA_CERT=<可选CA路径> \
+#     --from-literal=DINGTALK_WEBHOOK=<可选> \
+#     --from-literal=DINGTALK_SECRET=<可选>
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: certloop
+  namespace: certloop
+# 镜像仓库为公开模式时无需拉取凭据；
+# 若转私有，需在 SA 上补 imagePullSecrets 并重建 docker-registry 凭据。
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: certloop-target
+rules:
+  # 白名单模式：get/update 仅限下列显式 Secret 名单（无 list/watch，
+  # 名单外对象连读都不可达）。注意：Secret 必须已存在（未授予 create，
+  # 证书 Secret 由服务方或管理员预建）。
+  - apiGroups: [""]
+    resources: ["secrets"]
+    resourceNames: ["default-ssl-cert"]
+    verbs: ["get", "update"]
+  # 发现来源：Ingress TLS 引用与 TLSStore 默认证书引用（只读元数据，
+  # 无凭据内容）。Ingress 引用的 secretName 不在白名单时，续期会被拒并通知。
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["ingresses"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["traefik.io", "traefik.containo.us"]
+    resources: ["tlsstores"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: certloop-target
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: certloop-target
+subjects:
+  - kind: ServiceAccount
+    name: certloop
+    namespace: certloop
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: certloop
+  namespace: certloop
+  labels:
+    app.kubernetes.io/name: certloop
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: certloop
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: certloop
+    spec:
+      serviceAccountName: certloop
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+      containers:
+        - name: certloop
+          image: ghcr.io/G5519/certloop:v1.3.2
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: CONFIG_FILE
+              value: /etc/certloop/config.yaml
+            - name: TZ
+              value: Asia/Shanghai
+          envFrom:
+            - secretRef:
+                name: certloop-secrets
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 20m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: config
+              mountPath: /etc/certloop
+              readOnly: true
+            - name: cache
+              mountPath: /var/lib/certloop
+      volumes:
+        - name: config
+          configMap:
+            name: certloop-config
+        - name: cache
+          persistentVolumeClaim:
+            claimName: certloop-cache
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: certloop
+  namespace: certloop
+  labels:
+    app.kubernetes.io/name: certloop
+  # Prometheus 抓取模板（默认注释；集群装有 Prometheus 时按实际配置启用）。
+  # annotations:
+  #   prometheus.io/scrape: "true"
+  #   prometheus.io/port: "80"
+  #   prometheus.io/path: "/metrics"
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: certloop
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+      protocol: TCP
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: certloop-strip
+  namespace: certloop
+spec:
+  replacePathRegex:
+    # 无尾斜杠时映射到 /；公网入口由下方六条显式 Path 规则限定。
+    regex: "^/certloop(?:/(.*))?$"
+    replacement: "/$1"
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: certloop
+  namespace: certloop
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    # 全接口免验证（用户决策 2026-12-09）；本工具为独立运维工具，入口保留
+    # certops.example.com 路径路由，仅借用 Traefik 做路径转发，不使用任何验证中间件。
+    # 全部使用 Path 精确匹配。
+    # certops.example.com 是本集群实际入口域名，其他环境需同步修改。
+    - kind: Rule
+      match: 'Host(`certops.example.com`) && Path(`/certloop/status`)'
+      middlewares:
+        - name: certloop-strip
+      services:
+        - name: certloop
+          port: 80
+    - kind: Rule
+      match: 'Host(`certops.example.com`) && Path(`/certloop/health`)'
+      middlewares:
+        - name: certloop-strip
+      services:
+        - name: certloop
+          port: 80
+    - kind: Rule
+      match: 'Host(`certops.example.com`) && Path(`/certloop/metrics`)'
+      middlewares:
+        - name: certloop-strip
+      services:
+        - name: certloop
+          port: 80
+    - kind: Rule
+      match: 'Host(`certops.example.com`) && Path(`/certloop/ui`)'
+      middlewares:
+        - name: certloop-strip
+      services:
+        - name: certloop
+          port: 80
+    - kind: Rule
+      match: 'Host(`certops.example.com`) && Path(`/certloop/renew`)'
+      middlewares:
+        - name: certloop-strip
+      services:
+        - name: certloop
+          port: 80
+    # 手动外联探测端点：POST，与 renew 同免验证语义
+    - kind: Rule
+      match: 'Host(`certops.example.com`) && Path(`/certloop/probe`)'
+      middlewares:
+        - name: certloop-strip
+      services:
+        - name: certloop
+          port: 80
+    - kind: Rule
+      match: 'Host(`certops.example.com`) && Path(`/certloop/discover`)'
+      middlewares:
+        - name: certloop-strip
+      services:
+        - name: certloop
+          port: 80
+    # 只读校验端点：双指纹比对（集群 vs CertD），与 status 同级免验证语义
+    - kind: Rule
+      match: 'Host(`certops.example.com`) && Path(`/certloop/verify`)'
+      middlewares:
+        - name: certloop-strip
+      services:
+        - name: certloop
+          port: 80
+  # 留空 tls 即启用 TLS，证书使用 TLSStore default 的 defaultCertificate。
+  tls: {}

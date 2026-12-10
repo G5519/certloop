@@ -1,0 +1,1829 @@
+[
+  {
+    "name": "S0 常态全绿",
+    "status": {
+      "domains": [
+        {
+          "domain": "billing.example.com",
+          "certificate": {
+            "domain": "billing.example.com",
+            "subject": "CN=billing.example.com",
+            "issuer": "CN=Example Public CA",
+            "subject_full": {
+              "commonName": "billing.example.com",
+              "organizationName": "Example Platform"
+            },
+            "issuer_full": {
+              "commonName": "Example Public CA",
+              "organizationName": "Example Trust Services"
+            },
+            "not_before": "2026-10-15T00:00:00Z",
+            "not_before_display": "2026-10-15 08:00:00",
+            "not_after": "2027-01-13T00:00:00Z",
+            "not_after_display": "2027-01-13 08:00:00",
+            "days_remaining": 34,
+            "hours_remaining": 816,
+            "total_days": 90,
+            "elapsed_pct": 62.2,
+            "fingerprint_sha256": "sha256:8f61f7d4b0a78c42367c0e5f6f27c101e71b3c258977c5612a904f0f46c42a10",
+            "fingerprint_sha1": "sha1:b8716a6c113e957e31f725fb5f6b7be71c0042a1",
+            "serial_number": "1a2b3c4d5e6f7001",
+            "version": 3,
+            "signature_algorithm": "SHA256-RSA",
+            "public_key_type": "RSA",
+            "public_key_bits": 2048,
+            "key_usage": ["digital_signature", "key_encipherment"],
+            "ext_key_usage": ["server_auth"],
+            "is_ca": false,
+            "self_signed": false,
+            "subject_organization": ["Example Platform"],
+            "san_list": [
+              {"type": "dns", "value": "billing.example.com"}
+            ],
+            "ca_issuers_url": "http://ca.example.test/issuer.crt",
+            "crl_url": "http://ca.example.test/crl",
+            "intermediate_certs": [
+              {
+                "subject": "CN=Example Public CA",
+                "issuer": "CN=Example Root CA",
+                "notAfter": "2030-01-01T00:00:00Z"
+              }
+            ]
+          },
+          "last_check": "2026-12-10T12:45:00+08:00",
+          "last_renewal": {
+            "time": "2026-10-15T03:02:00+08:00",
+            "success": true,
+            "detail": "新有效期 90 天",
+            "duration_ms": 7350
+          },
+          "error": "",
+          "history": [
+            {
+              "time": "2026-12-10T12:45:00+08:00",
+              "action": "check",
+              "result": "success",
+              "detail": "证书可读，剩余 34 天",
+              "duration_ms": 188
+            },
+            {
+              "time": "2026-12-10T12:44:59+08:00",
+              "action": "verify",
+              "result": "success",
+              "detail": "集群 Secret 与证书管理平台指纹一致",
+              "duration_ms": 243
+            },
+            {
+              "time": "2026-12-10T12:44:58+08:00",
+              "action": "discovery",
+              "result": "success",
+              "detail": "TLSStore 引用示例已发现",
+              "duration_ms": 41
+            },
+            {
+              "time": "2026-12-10T12:44:57+08:00",
+              "action": "outbound",
+              "result": "success",
+              "detail": "证书管理平台与钉钉探测成功",
+              "duration_ms": 328
+            },
+            {
+              "time": "2026-10-15T03:02:00+08:00",
+              "action": "renew",
+              "result": "renewed",
+              "detail": "证书已更新并写回 Secret",
+              "duration_ms": 7350
+            }
+          ],
+          "renew_days": 15,
+          "source": "auto:tlsstore",
+          "secret_name": "billing-tls",
+          "secret_namespace": "payments",
+          "certificate_source": "live",
+          "discovered_at": "2026-10-01T09:00:00+08:00"
+        },
+        {
+          "domain": "portal.example.com",
+          "certificate": {
+            "domain": "portal.example.com",
+            "subject": "CN=portal.example.com",
+            "issuer": "CN=Example Public CA",
+            "subject_full": {
+              "commonName": "portal.example.com",
+              "organizationName": "Example Platform"
+            },
+            "issuer_full": {
+              "commonName": "Example Public CA",
+              "organizationName": "Example Trust Services"
+            },
+            "not_before": "2026-10-03T00:00:00Z",
+            "not_before_display": "2026-10-03 08:00:00",
+            "not_after": "2027-01-01T00:00:00Z",
+            "not_after_display": "2027-01-01 08:00:00",
+            "days_remaining": 22,
+            "hours_remaining": 528,
+            "total_days": 90,
+            "elapsed_pct": 75.6,
+            "fingerprint_sha256": "sha256:39f5b22bc1b37f90c8e59b93d071efca530d26e1898859d424a4ba4601357078",
+            "fingerprint_sha1": "sha1:49eab3a26339f8c81dfdd150e19c45f725ce7a80",
+            "serial_number": "1a2b3c4d5e6f7002",
+            "version": 3,
+            "signature_algorithm": "SHA384-ECDSA",
+            "public_key_type": "ECDSA",
+            "public_key_bits": 384,
+            "key_usage": ["digital_signature"],
+            "ext_key_usage": ["server_auth"],
+            "is_ca": false,
+            "self_signed": false,
+            "subject_organization": ["Example Platform"],
+            "san_list": [
+              {"type": "dns", "value": "portal.example.com"}
+            ],
+            "ca_issuers_url": "http://ca.example.test/issuer.crt",
+            "crl_url": "http://ca.example.test/crl"
+          },
+          "last_check": "2026-12-10T12:45:01+08:00",
+          "last_renewal": {
+            "time": "2026-10-03T03:01:00+08:00",
+            "success": true,
+            "detail": "缓存证书验证通过",
+            "duration_ms": 6120
+          },
+          "error": "",
+          "history": [
+            {
+              "time": "2026-12-10T12:45:01+08:00",
+              "action": "check",
+              "result": "skip",
+              "detail": "证书管理平台与 Secret 指纹一致，跳过续期",
+              "duration_ms": 156
+            },
+            {
+              "time": "2026-12-10T12:45:00+08:00",
+              "action": "verify",
+              "result": "failed",
+              "detail": "演示失败历史：一次临时证书管理平台超时，后续检查已恢复",
+              "duration_ms": 5001
+            },
+            {
+              "time": "2026-10-03T03:01:00+08:00",
+              "action": "renew",
+              "result": "skip",
+              "detail": "证书尚在有效期内，跳过",
+              "duration_ms": 112
+            }
+          ],
+          "renew_days": 15,
+          "source": "auto:ingress",
+          "secret_name": "portal-tls",
+          "secret_namespace": "web",
+          "certificate_source": "cache",
+          "discovered_at": "2026-10-01T09:00:02+08:00"
+        },
+        {
+          "domain": "api.example.com",
+          "certificate": {
+            "domain": "api.example.com",
+            "subject": "CN=api.example.com",
+            "issuer": "CN=Example Internal CA",
+            "subject_full": {
+              "commonName": "api.example.com",
+              "organizationName": "Example Platform"
+            },
+            "issuer_full": {
+              "commonName": "Example Internal CA",
+              "organizationName": "Example Trust Services"
+            },
+            "not_before": "2026-09-29T00:00:00Z",
+            "not_before_display": "2026-09-29 08:00:00",
+            "not_after": "2026-12-28T00:00:00Z",
+            "not_after_display": "2026-12-28 08:00:00",
+            "days_remaining": 18,
+            "hours_remaining": 432,
+            "total_days": 90,
+            "elapsed_pct": 80,
+            "fingerprint_sha256": "sha256:8bd11f6a932dbd7f2e5c4946b84b9b92cafb34d50f85c74457187dfa82093657",
+            "fingerprint_sha1": "sha1:3f4db62210818c14ec2a9bd9d47ef1cc809a9bf9",
+            "serial_number": "1a2b3c4d5e6f7003",
+            "version": 3,
+            "signature_algorithm": "SHA256-RSA",
+            "public_key_type": "RSA",
+            "public_key_bits": 4096,
+            "key_usage": ["digital_signature", "key_encipherment"],
+            "ext_key_usage": ["server_auth"],
+            "is_ca": false,
+            "self_signed": false,
+            "subject_organization": ["Example Platform"],
+            "san_list": [
+              {"type": "dns", "value": "api.example.com"},
+              {"type": "dns", "value": "api.internal.example.com"}
+            ],
+            "ca_issuers_url": "http://internal-ca.example.test/issuer.crt",
+            "crl_url": "http://internal-ca.example.test/crl"
+          },
+          "last_check": "2026-12-10T12:45:02+08:00",
+          "last_renewal": {
+            "time": "2026-09-29T03:00:30+08:00",
+            "success": true,
+            "detail": "Secret 更新完成",
+            "duration_ms": 8210
+          },
+          "error": "",
+          "history": [
+            {
+              "time": "2026-12-10T12:45:02+08:00",
+              "action": "check",
+              "result": "success",
+              "detail": "证书可读，剩余 18 天",
+              "duration_ms": 211
+            },
+            {
+              "time": "2026-09-29T03:00:30+08:00",
+              "action": "renew",
+              "result": "renewed",
+              "detail": "自动更新 Secret，证书有效期 90 天",
+              "duration_ms": 8210
+            }
+          ],
+          "renew_days": 15,
+          "source": "auto:secret",
+          "secret_name": "api-tls",
+          "secret_namespace": "backend",
+          "certificate_source": "live",
+          "discovered_at": "2026-10-01T09:00:04+08:00"
+        }
+      ],
+      "certd_connected": true,
+      "certd_message": "证书管理平台 API 主动探测成功",
+      "next_check": "2026-12-10T23:00:00+08:00",
+      "outbound": {
+        "certd": {
+          "up": true,
+          "state": "ok",
+          "message": "证书管理平台 API 响应正常",
+          "last_probe": "2026-12-10T12:45:00+08:00",
+          "latency_ms": 238
+        },
+        "dingtalk": {
+          "up": true,
+          "state": "ok",
+          "message": "钉钉心跳发送成功",
+          "last_probe": "2026-12-10T12:45:00+08:00",
+          "latency_ms": 126
+        },
+        "traefik": {
+          "up": true,
+          "state": "ok",
+          "message": "边缘 TLS 全部匹配",
+          "last_probe": "2026-12-10T12:45:00+08:00",
+          "latency_ms": 188,
+          "domains": [
+            {"domain": "billing.example.com", "match": true, "served_fp": "sha256:8f61f7d4b0a78c42367c0e5f6f27c101e71b3c258977c5612a904f0f46c42a10"},
+            {"domain": "portal.example.com", "match": true, "served_fp": "sha256:39f5b22bc1b37f90c8e59b93d071efca530d26e1898859d424a4ba4601357078"},
+            {"domain": "api.example.com", "match": true, "served_fp": "sha256:8bd11f6a932dbd7f2e5c4946b84b9b92cafb34d50f85c74457187dfa82093657"}
+          ],
+          "matched": 3,
+          "total": 3
+        }
+      },
+      "discovery": {
+        "mode": "auto",
+        "candidates": 3,
+        "managed": 3,
+        "excluded": 0,
+        "undetermined": 0,
+        "discovered_at": "2026-12-10T12:45:00+08:00",
+        "degraded": false,
+        "error": "",
+        "excluded_candidates": [],
+        "undetermined_candidates": [],
+        "history": [
+          {
+            "time": "2026-12-10T12:45:00+08:00",
+            "action": "discovery",
+            "result": "success",
+            "detail": "自动发现集合稳定，共 3 个域名",
+            "duration_ms": 43
+          }
+        ]
+      },
+      "runtime": {
+        "version": "v1.2.0-preview",
+        "start_time": "2026-12-10T08:00:00+08:00",
+        "uptime_seconds": 17100,
+        "last_cycle_duration_ms": 4850,
+        "phase_durations_ms": {
+          "discovery": 420,
+          "check": 1380,
+          "fetch": 1570,
+          "update": 860,
+          "verify": 620
+        },
+        "config_summary": {
+          "checkHour": 23,
+          "checkTZ": "Asia/Shanghai",
+          "renewDays": 15,
+          "port": 8080,
+          "deployType": "k3s",
+          "discoveryMode": "auto"
+        },
+        "cache_state": {
+          "cache_dir": "/var/lib/certloop/cache",
+          "files": [
+            {"name": "billing.example.com.pem", "size_bytes": 3184},
+            {"name": "portal.example.com.pem", "size_bytes": 3016},
+            {"name": "api.example.com.pem", "size_bytes": 3272}
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "S1 黄色预警",
+    "status": {
+      "domains": [
+        {
+          "domain": "portal.example.com",
+          "certificate": {
+            "domain": "portal.example.com",
+            "subject": "CN=portal.example.com",
+            "issuer": "CN=Example Public CA",
+            "subject_full": {"commonName": "portal.example.com"},
+            "issuer_full": {"commonName": "Example Public CA"},
+            "not_before": "2026-09-23T00:00:00Z",
+            "not_before_display": "2026-09-23 08:00:00",
+            "not_after": "2026-12-22T00:00:00Z",
+            "not_after_display": "2026-12-22 08:00:00",
+            "days_remaining": 12,
+            "hours_remaining": 288,
+            "total_days": 90,
+            "elapsed_pct": 86.7,
+            "fingerprint_sha256": "sha256:39f5b22bc1b37f90c8e59b93d071efca530d26e1898859d424a4ba4601357078",
+            "fingerprint_sha1": "sha1:cabdd0a314b4cd52164730b65e769847fa30451f",
+            "serial_number": "1a2b3c4d5e6f7101",
+            "version": 3,
+            "signature_algorithm": "SHA384-ECDSA",
+            "public_key_type": "ECDSA",
+            "public_key_bits": 384,
+            "key_usage": ["digital_signature"],
+            "ext_key_usage": ["server_auth"],
+            "is_ca": false,
+            "self_signed": false,
+            "san_list": [{"type": "dns", "value": "portal.example.com"}]
+          },
+          "last_check": "2026-12-10T12:46:00+08:00",
+          "last_renewal": {
+            "time": "2026-10-03T03:01:00+08:00",
+            "success": true,
+            "detail": "上次续期成功",
+            "duration_ms": 6840
+          },
+          "error": "",
+          "history": [
+            {
+              "time": "2026-12-10T12:46:00+08:00",
+              "action": "check",
+              "result": "success",
+              "detail": "证书剩余 12 天，进入黄色预警",
+              "duration_ms": 194
+            },
+            {
+              "time": "2026-12-10T12:45:59+08:00",
+              "action": "renew",
+              "result": "skip",
+              "detail": "尚未达到续期阈值",
+              "duration_ms": 87
+            }
+          ],
+          "renew_days": 15,
+          "source": "auto:ingress",
+          "secret_name": "portal-tls",
+          "secret_namespace": "web",
+          "certificate_source": "live",
+          "discovered_at": "2026-10-01T09:00:02+08:00"
+        },
+        {
+          "domain": "billing.example.com",
+          "certificate": {
+            "domain": "billing.example.com",
+            "subject": "CN=billing.example.com",
+            "issuer": "CN=Example Public CA",
+            "subject_full": {"commonName": "billing.example.com"},
+            "issuer_full": {"commonName": "Example Public CA"},
+            "not_before": "2026-10-10T00:00:00Z",
+            "not_before_display": "2026-10-10 08:00:00",
+            "not_after": "2027-01-10T00:00:00Z",
+            "not_after_display": "2027-01-10 08:00:00",
+            "days_remaining": 31,
+            "hours_remaining": 744,
+            "total_days": 90,
+            "elapsed_pct": 65.6,
+            "fingerprint_sha256": "sha256:8f61f7d4b0a78c42367c0e5f6f27c101e71b3c258977c5612a904f0f46c42a10",
+            "fingerprint_sha1": "sha1:3425038bf51808092fef802b7ace1dd2a6dfe62a",
+            "serial_number": "1a2b3c4d5e6f7102",
+            "version": 3,
+            "signature_algorithm": "SHA256-RSA",
+            "public_key_type": "RSA",
+            "public_key_bits": 2048,
+            "key_usage": ["digital_signature", "key_encipherment"],
+            "ext_key_usage": ["server_auth"],
+            "is_ca": false,
+            "self_signed": false,
+            "san_list": [{"type": "dns", "value": "billing.example.com"}]
+          },
+          "last_check": "2026-12-10T12:46:01+08:00",
+          "last_renewal": {
+            "time": "2026-10-15T03:02:00+08:00",
+            "success": true,
+            "detail": "上次续期成功",
+            "duration_ms": 7280
+          },
+          "error": "",
+          "history": [
+            {
+              "time": "2026-12-10T12:46:01+08:00",
+              "action": "check",
+              "result": "success",
+              "detail": "证书可读，剩余 31 天",
+              "duration_ms": 203
+            }
+          ],
+          "renew_days": 15,
+          "source": "auto:tlsstore",
+          "secret_name": "billing-tls",
+          "secret_namespace": "payments",
+          "certificate_source": "cache",
+          "discovered_at": "2026-10-01T09:00:00+08:00"
+        },
+        {
+          "domain": "api.example.com",
+          "certificate": {
+            "domain": "api.example.com",
+            "subject": "CN=api.example.com",
+            "issuer": "CN=Example Internal CA",
+            "subject_full": {"commonName": "api.example.com"},
+            "issuer_full": {"commonName": "Example Internal CA"},
+            "not_before": "2026-10-04T00:00:00Z",
+            "not_before_display": "2026-10-04 08:00:00",
+            "not_after": "2027-01-04T00:00:00Z",
+            "not_after_display": "2027-01-04 08:00:00",
+            "days_remaining": 25,
+            "hours_remaining": 600,
+            "total_days": 90,
+            "elapsed_pct": 72.2,
+            "fingerprint_sha256": "sha256:8bd11f6a932dbd7f2e5c4946b84b9b92cafb34d50f85c74457187dfa82093657",
+            "fingerprint_sha1": "sha1:9033f184431c4501ddac819cb27bf30bb834f9b7",
+            "serial_number": "1a2b3c4d5e6f7103",
+            "version": 3,
+            "signature_algorithm": "SHA256-RSA",
+            "public_key_type": "RSA",
+            "public_key_bits": 4096,
+            "key_usage": ["digital_signature", "key_encipherment"],
+            "ext_key_usage": ["server_auth"],
+            "is_ca": false,
+            "self_signed": false,
+            "san_list": [{"type": "dns", "value": "api.example.com"}]
+          },
+          "last_check": "2026-12-10T12:46:02+08:00",
+          "last_renewal": {
+            "time": "2026-09-29T03:00:30+08:00",
+            "success": true,
+            "detail": "上次续期成功",
+            "duration_ms": 8010
+          },
+          "error": "",
+          "history": [
+            {
+              "time": "2026-12-10T12:46:02+08:00",
+              "action": "check",
+              "result": "success",
+              "detail": "证书可读，剩余 25 天",
+              "duration_ms": 218
+            }
+          ],
+          "renew_days": 15,
+          "source": "auto:secret",
+          "secret_name": "api-tls",
+          "secret_namespace": "backend",
+          "certificate_source": "live",
+          "discovered_at": "2026-10-01T09:00:04+08:00"
+        }
+      ],
+      "certd_connected": true,
+      "certd_message": "证书管理平台 API 主动探测成功",
+      "next_check": "2026-12-10T23:00:00+08:00",
+      "outbound": {
+        "certd": {
+          "up": true,
+          "state": "ok",
+          "message": "证书管理平台 API 响应正常",
+          "last_probe": "2026-12-10T12:46:00+08:00",
+          "latency_ms": 221
+        },
+        "dingtalk": {
+          "up": true,
+          "state": "ok",
+          "message": "钉钉心跳发送成功",
+          "last_probe": "2026-12-10T12:46:00+08:00",
+          "latency_ms": 118
+        },
+        "traefik": {
+          "up": true,
+          "state": "ok",
+          "message": "边缘 TLS 全部匹配",
+          "last_probe": "2026-12-10T12:46:00+08:00",
+          "latency_ms": 176,
+          "domains": [
+            {"domain": "portal.example.com", "match": true, "served_fp": "sha256:39f5b22bc1b37f90c8e59b93d071efca530d26e1898859d424a4ba4601357078"},
+            {"domain": "billing.example.com", "match": true, "served_fp": "sha256:8f61f7d4b0a78c42367c0e5f6f27c101e71b3c258977c5612a904f0f46c42a10"},
+            {"domain": "api.example.com", "match": true, "served_fp": "sha256:8bd11f6a932dbd7f2e5c4946b84b9b92cafb34d50f85c74457187dfa82093657"}
+          ],
+          "matched": 3,
+          "total": 3
+        }
+      },
+      "discovery": {
+        "mode": "auto",
+        "candidates": 3,
+        "managed": 3,
+        "excluded": 0,
+        "undetermined": 0,
+        "discovered_at": "2026-12-10T12:46:00+08:00",
+        "degraded": false,
+        "error": "",
+        "excluded_candidates": [],
+        "undetermined_candidates": [],
+        "history": [
+          {
+            "time": "2026-12-10T12:46:00+08:00",
+            "action": "discovery",
+            "result": "success",
+            "detail": "自动发现集合稳定",
+            "duration_ms": 39
+          }
+        ]
+      },
+      "runtime": {
+        "version": "v1.2.0-preview",
+        "start_time": "2026-12-10T08:00:00+08:00",
+        "uptime_seconds": 17160,
+        "last_cycle_duration_ms": 4710,
+        "phase_durations_ms": {
+          "discovery": 390,
+          "check": 1320,
+          "fetch": 1490,
+          "update": 900,
+          "verify": 610
+        },
+        "config_summary": {
+          "checkHour": 23,
+          "checkTZ": "Asia/Shanghai",
+          "renewDays": 15,
+          "port": 8080,
+          "deployType": "k3s",
+          "discoveryMode": "auto"
+        },
+        "cache_state": {
+          "cache_dir": "/var/lib/certloop/cache",
+          "files": [
+            {"name": "portal.example.com.pem", "size_bytes": 3012},
+            {"name": "billing.example.com.pem", "size_bytes": 3180},
+            {"name": "api.example.com.pem", "size_bytes": 3268}
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "S2 红色告警",
+    "status": {
+      "domains": [
+        {
+          "domain": "critical.example.com",
+          "certificate": {
+            "domain": "critical.example.com",
+            "subject": "CN=critical.example.com",
+            "issuer": "CN=Example Public CA",
+            "subject_full": {"commonName": "critical.example.com"},
+            "issuer_full": {"commonName": "Example Public CA"},
+            "not_before": "2026-09-13T00:00:00Z",
+            "not_before_display": "2026-09-13 08:00:00",
+            "not_after": "2026-12-12T00:00:00Z",
+            "not_after_display": "2026-12-12 08:00:00",
+            "days_remaining": 2,
+            "hours_remaining": 48,
+            "total_days": 90,
+            "elapsed_pct": 97.8,
+            "fingerprint_sha256": "sha256:aa1d95c6b2542cf0116412c4bcb856f40db715f8a67d5f1acb3d03a7bc2f0001",
+            "fingerprint_sha1": "sha1:3fd8c2856fd43d114b51f78c65db9565093ae2c1",
+            "serial_number": "1a2b3c4d5e6f7201",
+            "version": 3,
+            "signature_algorithm": "SHA256-RSA",
+            "public_key_type": "RSA",
+            "public_key_bits": 2048,
+            "key_usage": ["digital_signature", "key_encipherment"],
+            "ext_key_usage": ["server_auth"],
+            "is_ca": false,
+            "self_signed": false,
+            "san_list": [{"type": "dns", "value": "critical.example.com"}]
+          },
+          "last_check": "2026-12-10T12:47:00+08:00",
+          "last_renewal": {
+            "time": "2026-09-13T03:00:00+08:00",
+            "success": true,
+            "detail": "上次续期成功",
+            "duration_ms": 7650
+          },
+          "error": "",
+          "history": [
+            {
+              "time": "2026-12-10T12:47:00+08:00",
+              "action": "check",
+              "result": "success",
+              "detail": "证书仅剩 2 天，触发红色告警",
+              "duration_ms": 201
+            },
+            {
+              "time": "2026-12-10T12:46:59+08:00",
+              "action": "renew",
+              "result": "failed",
+              "detail": "本次演示续期失败，保留旧证书与错误态",
+              "duration_ms": 5000
+            }
+          ],
+          "renew_days": 15,
+          "source": "manual",
+          "secret_name": "critical-tls",
+          "secret_namespace": "production",
+          "certificate_source": "live",
+          "discovered_at": "2026-09-01T09:00:00+08:00"
+        },
+        {
+          "domain": "portal.example.com",
+          "certificate": {
+            "domain": "portal.example.com",
+            "subject": "CN=portal.example.com",
+            "issuer": "CN=Example Public CA",
+            "subject_full": {"commonName": "portal.example.com"},
+            "issuer_full": {"commonName": "Example Public CA"},
+            "not_before": "2026-09-20T00:00:00Z",
+            "not_before_display": "2026-09-20 08:00:00",
+            "not_after": "2026-12-18T00:00:00Z",
+            "not_after_display": "2026-12-18 08:00:00",
+            "days_remaining": 8,
+            "hours_remaining": 192,
+            "total_days": 90,
+            "elapsed_pct": 91.1,
+            "fingerprint_sha256": "sha256:39f5b22bc1b37f90c8e59b93d071efca530d26e1898859d424a4ba4601357078",
+            "fingerprint_sha1": "sha1:4fe9d39670e54e225c62a89d76ec06761a4f3d2",
+            "serial_number": "1a2b3c4d5e6f7202",
+            "version": 3,
+            "signature_algorithm": "SHA384-ECDSA",
+            "public_key_type": "ECDSA",
+            "public_key_bits": 384,
+            "key_usage": ["digital_signature"],
+            "ext_key_usage": ["server_auth"],
+            "is_ca": false,
+            "self_signed": false,
+            "san_list": [{"type": "dns", "value": "portal.example.com"}]
+          },
+          "last_check": "2026-12-10T12:47:01+08:00",
+          "last_renewal": {
+            "time": "2026-10-03T03:01:00+08:00",
+            "success": true,
+            "detail": "上次续期成功",
+            "duration_ms": 6990
+          },
+          "error": "",
+          "history": [
+            {
+              "time": "2026-12-10T12:47:01+08:00",
+              "action": "check",
+              "result": "success",
+              "detail": "证书剩余 8 天",
+              "duration_ms": 190
+            }
+          ],
+          "renew_days": 15,
+          "source": "auto:ingress",
+          "secret_name": "portal-tls",
+          "secret_namespace": "web",
+          "certificate_source": "cache",
+          "discovered_at": "2026-10-01T09:00:02+08:00"
+        },
+        {
+          "domain": "billing.example.com",
+          "certificate": {
+            "domain": "billing.example.com",
+            "subject": "CN=billing.example.com",
+            "issuer": "CN=Example Public CA",
+            "subject_full": {"commonName": "billing.example.com"},
+            "issuer_full": {"commonName": "Example Public CA"},
+            "not_before": "2026-10-22T00:00:00Z",
+            "not_before_display": "2026-10-22 08:00:00",
+            "not_after": "2027-01-20T00:00:00Z",
+            "not_after_display": "2027-01-20 08:00:00",
+            "days_remaining": 40,
+            "hours_remaining": 960,
+            "total_days": 90,
+            "elapsed_pct": 55.6,
+            "fingerprint_sha256": "sha256:8f61f7d4b0a78c42367c0e5f6f27c101e71b3c258977c5612a904f0f46c42a10",
+            "fingerprint_sha1": "sha1:5a0ae4a781f65f336d73b9ae87fd17872b504e3",
+            "serial_number": "1a2b3c4d5e6f7203",
+            "version": 3,
+            "signature_algorithm": "SHA256-RSA",
+            "public_key_type": "RSA",
+            "public_key_bits": 2048,
+            "key_usage": ["digital_signature", "key_encipherment"],
+            "ext_key_usage": ["server_auth"],
+            "is_ca": false,
+            "self_signed": false,
+            "san_list": [{"type": "dns", "value": "billing.example.com"}]
+          },
+          "last_check": "2026-12-10T12:47:02+08:00",
+          "last_renewal": {
+            "time": "2026-10-15T03:02:00+08:00",
+            "success": true,
+            "detail": "上次续期成功",
+            "duration_ms": 7190
+          },
+          "error": "",
+          "history": [
+            {
+              "time": "2026-12-10T12:47:02+08:00",
+              "action": "check",
+              "result": "success",
+              "detail": "证书可读，剩余 40 天",
+              "duration_ms": 208
+            }
+          ],
+          "renew_days": 15,
+          "source": "auto:tlsstore",
+          "secret_name": "billing-tls",
+          "secret_namespace": "payments",
+          "certificate_source": "live",
+          "discovered_at": "2026-10-01T09:00:00+08:00"
+        }
+      ],
+      "certd_connected": true,
+      "certd_message": "证书管理平台 API 主动探测成功",
+      "next_check": "2026-12-10T23:00:00+08:00",
+      "outbound": {
+        "certd": {
+          "up": true,
+          "state": "ok",
+          "message": "证书管理平台 API 响应正常",
+          "last_probe": "2026-12-10T12:47:00+08:00",
+          "latency_ms": 244
+        },
+        "dingtalk": {
+          "up": true,
+          "state": "ok",
+          "message": "钉钉心跳发送成功",
+          "last_probe": "2026-12-10T12:47:00+08:00",
+          "latency_ms": 131
+        },
+        "traefik": {
+          "up": true,
+          "state": "ok",
+          "message": "边缘 TLS 全部匹配",
+          "last_probe": "2026-12-10T12:47:00+08:00",
+          "latency_ms": 201,
+          "domains": [
+            {"domain": "critical.example.com", "match": true, "served_fp": "sha256:aa1d95c6b2542cf0116412c4bcb856f40db715f8a67d5f1acb3d03a7bc2f0001"},
+            {"domain": "portal.example.com", "match": true, "served_fp": "sha256:39f5b22bc1b37f90c8e59b93d071efca530d26e1898859d424a4ba4601357078"},
+            {"domain": "billing.example.com", "match": true, "served_fp": "sha256:8f61f7d4b0a78c42367c0e5f6f27c101e71b3c258977c5612a904f0f46c42a10"}
+          ],
+          "matched": 3,
+          "total": 3
+        }
+      },
+      "discovery": {
+        "mode": "auto",
+        "candidates": 3,
+        "managed": 3,
+        "excluded": 0,
+        "undetermined": 0,
+        "discovered_at": "2026-12-10T12:47:00+08:00",
+        "degraded": false,
+        "error": "",
+        "excluded_candidates": [],
+        "undetermined_candidates": [],
+        "history": [
+          {
+            "time": "2026-12-10T12:47:00+08:00",
+            "action": "discovery",
+            "result": "success",
+            "detail": "发现集合稳定，包含 1 个手工目标",
+            "duration_ms": 44
+          }
+        ]
+      },
+      "runtime": {
+        "version": "v1.2.0-preview",
+        "start_time": "2026-12-10T08:00:00+08:00",
+        "uptime_seconds": 17220,
+        "last_cycle_duration_ms": 5020,
+        "phase_durations_ms": {
+          "discovery": 440,
+          "check": 1400,
+          "fetch": 1590,
+          "update": 930,
+          "verify": 660
+        },
+        "config_summary": {
+          "checkHour": 23,
+          "checkTZ": "Asia/Shanghai",
+          "renewDays": 15,
+          "port": 8080,
+          "deployType": "k3s",
+          "discoveryMode": "auto"
+        },
+        "cache_state": {
+          "cache_dir": "/var/lib/certloop/cache",
+          "files": [
+            {"name": "critical.example.com.pem", "size_bytes": 3204},
+            {"name": "portal.example.com.pem", "size_bytes": 3012},
+            {"name": "billing.example.com.pem", "size_bytes": 3188}
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "S3 续期成功瞬间",
+    "status": {
+      "domains": [
+        {
+          "domain": "critical.example.com",
+          "certificate": {
+            "domain": "critical.example.com",
+            "subject": "CN=critical.example.com",
+            "issuer": "CN=Example Public CA",
+            "subject_full": {"commonName": "critical.example.com"},
+            "issuer_full": {"commonName": "Example Public CA"},
+            "not_before": "2026-12-11T00:00:00Z",
+            "not_before_display": "2026-12-11 08:00:00",
+            "not_after": "2027-03-10T00:00:00Z",
+            "not_after_display": "2027-03-10 08:00:00",
+            "days_remaining": 89,
+            "hours_remaining": 2136,
+            "total_days": 90,
+            "elapsed_pct": 1.1,
+            "fingerprint_sha256": "sha256:dd4a08f9e5875af3449745f7efeb8920730ea481db90724defab36dae05c0004",
+            "fingerprint_sha1": "sha1:6b1bf5b892076a447e84c0bf98ae28983c615f4",
+            "serial_number": "1a2b3c4d5e6f7301",
+            "version": 3,
+            "signature_algorithm": "SHA256-RSA",
+            "public_key_type": "RSA",
+            "public_key_bits": 3072,
+            "key_usage": ["digital_signature", "key_encipherment"],
+            "ext_key_usage": ["server_auth"],
+            "is_ca": false,
+            "self_signed": false,
+            "san_list": [{"type": "dns", "value": "critical.example.com"}]
+          },
+          "last_check": "2026-12-10T12:47:05+08:00",
+          "last_renewal": {
+            "time": "2026-12-10T12:47:05+08:00",
+            "success": true,
+            "detail": "续期成功，新指纹已写回 Secret，有效期 90 天",
+            "duration_ms": 8420
+          },
+          "error": "",
+          "history": [
+            {
+              "time": "2026-12-10T12:47:05+08:00",
+              "action": "renew",
+              "result": "renewed",
+              "detail": "旧指纹替换为新指纹，剩余天数从 2 变为 89",
+              "duration_ms": 8420
+            },
+            {
+              "time": "2026-12-10T12:47:04+08:00",
+              "action": "verify",
+              "result": "success",
+              "detail": "新证书与证书管理平台指纹一致",
+              "duration_ms": 219
+            },
+            {
+              "time": "2026-12-10T12:47:03+08:00",
+              "action": "outbound",
+              "result": "success",
+              "detail": "续期前置探测通过",
+              "duration_ms": 318
+            }
+          ],
+          "renew_days": 15,
+          "source": "manual",
+          "secret_name": "critical-tls",
+          "secret_namespace": "production",
+          "certificate_source": "live",
+          "discovered_at": "2026-09-01T09:00:00+08:00"
+        },
+        {
+          "domain": "portal.example.com",
+          "certificate": {
+            "domain": "portal.example.com",
+            "subject": "CN=portal.example.com",
+            "issuer": "CN=Example Public CA",
+            "subject_full": {"commonName": "portal.example.com"},
+            "issuer_full": {"commonName": "Example Public CA"},
+            "not_before": "2026-09-20T00:00:00Z",
+            "not_before_display": "2026-09-20 08:00:00",
+            "not_after": "2026-12-18T00:00:00Z",
+            "not_after_display": "2026-12-18 08:00:00",
+            "days_remaining": 8,
+            "hours_remaining": 192,
+            "total_days": 90,
+            "elapsed_pct": 91.1,
+            "fingerprint_sha256": "sha256:39f5b22bc1b37f90c8e59b93d071efca530d26e1898859d424a4ba4601357078",
+            "fingerprint_sha1": "sha1:4fe9d39670e54e225c62a89d76ec06761a4f3d2",
+            "serial_number": "1a2b3c4d5e6f7302",
+            "version": 3,
+            "signature_algorithm": "SHA384-ECDSA",
+            "public_key_type": "ECDSA",
+            "public_key_bits": 384,
+            "key_usage": ["digital_signature"],
+            "ext_key_usage": ["server_auth"],
+            "is_ca": false,
+            "self_signed": false,
+            "san_list": [{"type": "dns", "value": "portal.example.com"}]
+          },
+          "last_check": "2026-12-10T12:47:06+08:00",
+          "last_renewal": {
+            "time": "2026-10-03T03:01:00+08:00",
+            "success": true,
+            "detail": "上次续期成功",
+            "duration_ms": 6990
+          },
+          "error": "",
+          "history": [
+            {
+              "time": "2026-12-10T12:47:06+08:00",
+              "action": "check",
+              "result": "success",
+              "detail": "证书剩余 8 天，本场景不触发续期仪式",
+              "duration_ms": 195
+            }
+          ],
+          "renew_days": 15,
+          "source": "auto:ingress",
+          "secret_name": "portal-tls",
+          "secret_namespace": "web",
+          "certificate_source": "cache",
+          "discovered_at": "2026-10-01T09:00:02+08:00"
+        },
+        {
+          "domain": "billing.example.com",
+          "certificate": {
+            "domain": "billing.example.com",
+            "subject": "CN=billing.example.com",
+            "issuer": "CN=Example Public CA",
+            "subject_full": {"commonName": "billing.example.com"},
+            "issuer_full": {"commonName": "Example Public CA"},
+            "not_before": "2026-10-22T00:00:00Z",
+            "not_before_display": "2026-10-22 08:00:00",
+            "not_after": "2027-01-20T00:00:00Z",
+            "not_after_display": "2027-01-20 08:00:00",
+            "days_remaining": 40,
+            "hours_remaining": 960,
+            "total_days": 90,
+            "elapsed_pct": 55.6,
+            "fingerprint_sha256": "sha256:8f61f7d4b0a78c42367c0e5f6f27c101e71b3c258977c5612a904f0f46c42a10",
+            "fingerprint_sha1": "sha1:5a0ae4a781f65f336d73b9ae87fd17872b504e3",
+            "serial_number": "1a2b3c4d5e6f7303",
+            "version": 3,
+            "signature_algorithm": "SHA256-RSA",
+            "public_key_type": "RSA",
+            "public_key_bits": 2048,
+            "key_usage": ["digital_signature", "key_encipherment"],
+            "ext_key_usage": ["server_auth"],
+            "is_ca": false,
+            "self_signed": false,
+            "san_list": [{"type": "dns", "value": "billing.example.com"}]
+          },
+          "last_check": "2026-12-10T12:47:06+08:00",
+          "last_renewal": {
+            "time": "2026-12-10T12:47:06+08:00",
+            "success": false,
+            "detail": "续期失败：证书管理平台返回临时错误，失败域名不播放成功仪式",
+            "duration_ms": 5000
+          },
+          "error": "",
+          "history": [
+            {
+              "time": "2026-12-10T12:47:06+08:00",
+              "action": "renew",
+              "result": "failed",
+              "detail": "证书管理平台返回临时错误，旧证书保持不变",
+              "duration_ms": 5000
+            }
+          ],
+          "renew_days": 15,
+          "source": "auto:tlsstore",
+          "secret_name": "billing-tls",
+          "secret_namespace": "payments",
+          "certificate_source": "live",
+          "discovered_at": "2026-10-01T09:00:00+08:00"
+        }
+      ],
+      "certd_connected": true,
+      "certd_message": "证书管理平台 API 主动探测成功",
+      "next_check": "2026-12-10T23:00:00+08:00",
+      "outbound": {
+        "certd": {
+          "up": true,
+          "state": "ok",
+          "message": "证书管理平台 API 续期后复检成功",
+          "last_probe": "2026-12-10T12:47:05+08:00",
+          "latency_ms": 286
+        },
+        "dingtalk": {
+          "up": true,
+          "state": "ok",
+          "message": "钉钉续期通知发送成功",
+          "last_probe": "2026-12-10T12:47:05+08:00",
+          "latency_ms": 139
+        },
+        "traefik": {
+          "up": true,
+          "state": "ok",
+          "message": "边缘 TLS 全部匹配",
+          "last_probe": "2026-12-10T12:47:05+08:00",
+          "latency_ms": 194,
+          "domains": [
+            {"domain": "critical.example.com", "match": true, "served_fp": "sha256:dd4a08f9e5875af3449745f7efeb8920730ea481db90724defab36dae05c0004"},
+            {"domain": "portal.example.com", "match": true, "served_fp": "sha256:39f5b22bc1b37f90c8e59b93d071efca530d26e1898859d424a4ba4601357078"},
+            {"domain": "billing.example.com", "match": true, "served_fp": "sha256:8f61f7d4b0a78c42367c0e5f6f27c101e71b3c258977c5612a904f0f46c42a10"}
+          ],
+          "matched": 3,
+          "total": 3
+        }
+      },
+      "discovery": {
+        "mode": "auto",
+        "candidates": 3,
+        "managed": 3,
+        "excluded": 0,
+        "undetermined": 0,
+        "discovered_at": "2026-12-10T12:47:00+08:00",
+        "degraded": false,
+        "error": "",
+        "excluded_candidates": [],
+        "undetermined_candidates": [],
+        "history": [
+          {
+            "time": "2026-12-10T12:47:00+08:00",
+            "action": "discovery",
+            "result": "success",
+            "detail": "发现集合保持不变",
+            "duration_ms": 42
+          }
+        ]
+      },
+      "runtime": {
+        "version": "v1.2.0-preview",
+        "start_time": "2026-12-10T08:00:00+08:00",
+        "uptime_seconds": 17225,
+        "last_cycle_duration_ms": 9850,
+        "phase_durations_ms": {
+          "discovery": 410,
+          "check": 1320,
+          "fetch": 1610,
+          "update": 8420,
+          "verify": 680
+        },
+        "config_summary": {
+          "checkHour": 23,
+          "checkTZ": "Asia/Shanghai",
+          "renewDays": 15,
+          "port": 8080,
+          "deployType": "k3s",
+          "discoveryMode": "auto"
+        },
+        "cache_state": {
+          "cache_dir": "/var/lib/certloop/cache",
+          "files": [
+            {"name": "critical.example.com.pem", "size_bytes": 3232},
+            {"name": "portal.example.com.pem", "size_bytes": 3012},
+            {"name": "billing.example.com.pem", "size_bytes": 3188}
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "S4 证书管理平台断链",
+    "status": {
+      "domains": [
+        {
+          "domain": "billing.example.com",
+          "certificate": {
+            "domain": "billing.example.com",
+            "subject": "CN=billing.example.com",
+            "issuer": "CN=Example Public CA",
+            "subject_full": {"commonName": "billing.example.com"},
+            "issuer_full": {"commonName": "Example Public CA"},
+            "not_before": "2026-10-15T00:00:00Z",
+            "not_before_display": "2026-10-15 08:00:00",
+            "not_after": "2027-01-13T00:00:00Z",
+            "not_after_display": "2027-01-13 08:00:00",
+            "days_remaining": 34,
+            "hours_remaining": 816,
+            "total_days": 90,
+            "elapsed_pct": 62.2,
+            "fingerprint_sha256": "sha256:8f61f7d4b0a78c42367c0e5f6f27c101e71b3c258977c5612a904f0f46c42a10",
+            "fingerprint_sha1": "sha1:b8716a6c113e957e31f725fb5f6b7be71c0042a1",
+            "serial_number": "1a2b3c4d5e6f7401",
+            "version": 3,
+            "signature_algorithm": "SHA256-RSA",
+            "public_key_type": "RSA",
+            "public_key_bits": 2048,
+            "key_usage": ["digital_signature", "key_encipherment"],
+            "ext_key_usage": ["server_auth"],
+            "is_ca": false,
+            "self_signed": false,
+            "san_list": [{"type": "dns", "value": "billing.example.com"}]
+          },
+          "last_check": "2026-12-10T12:48:00+08:00",
+          "last_renewal": {
+            "time": "2026-10-15T03:02:00+08:00",
+            "success": true,
+            "detail": "上次续期成功",
+            "duration_ms": 7350
+          },
+          "error": "",
+          "history": [
+            {
+              "time": "2026-12-10T12:48:00+08:00",
+              "action": "check",
+              "result": "success",
+              "detail": "集群证书仍可读，剩余 34 天",
+              "duration_ms": 197
+            },
+            {
+              "time": "2026-12-10T12:47:59+08:00",
+              "action": "outbound",
+              "result": "failed",
+              "detail": "证书管理平台探测超时，主链断开",
+              "duration_ms": 1850
+            }
+          ],
+          "renew_days": 15,
+          "source": "auto:tlsstore",
+          "secret_name": "billing-tls",
+          "secret_namespace": "payments",
+          "certificate_source": "live",
+          "discovered_at": "2026-10-01T09:00:00+08:00"
+        },
+        {
+          "domain": "api.example.com",
+          "certificate": {
+            "domain": "api.example.com",
+            "subject": "CN=api.example.com",
+            "issuer": "CN=Example Internal CA",
+            "subject_full": {"commonName": "api.example.com"},
+            "issuer_full": {"commonName": "Example Internal CA"},
+            "not_before": "2026-10-04T00:00:00Z",
+            "not_before_display": "2026-10-04 08:00:00",
+            "not_after": "2027-01-04T00:00:00Z",
+            "not_after_display": "2027-01-04 08:00:00",
+            "days_remaining": 25,
+            "hours_remaining": 600,
+            "total_days": 90,
+            "elapsed_pct": 72.2,
+            "fingerprint_sha256": "sha256:453424f454735794c88bfb445c2060ee944bb1122a967a339072b04d7e1025d2",
+            "fingerprint_sha1": "sha1:9033f184431c4501ddac819cb27bf30bb834f9b7",
+            "serial_number": "1a2b3c4d5e6f7402",
+            "version": 3,
+            "signature_algorithm": "SHA256-RSA",
+            "public_key_type": "RSA",
+            "public_key_bits": 4096,
+            "key_usage": ["digital_signature", "key_encipherment"],
+            "ext_key_usage": ["server_auth"],
+            "is_ca": false,
+            "self_signed": false,
+            "san_list": [{"type": "dns", "value": "api.example.com"}]
+          },
+          "last_check": "2026-12-10T12:48:01+08:00",
+          "last_renewal": {
+            "time": "2026-10-04T03:00:40+08:00",
+            "success": true,
+            "detail": "上次续期成功",
+            "duration_ms": 8010
+          },
+          "error": "",
+          "history": [
+            {
+              "time": "2026-12-10T12:48:01+08:00",
+              "action": "check",
+              "result": "success",
+              "detail": "缓存证书可读，剩余 25 天",
+              "duration_ms": 185
+            }
+          ],
+          "renew_days": 15,
+          "source": "auto:secret",
+          "secret_name": "api-tls",
+          "secret_namespace": "backend",
+          "certificate_source": "cache",
+          "discovered_at": "2026-10-01T09:00:04+08:00"
+        }
+      ],
+      "certd_connected": false,
+      "certd_message": "证书管理平台探测超时：context deadline exceeded",
+      "next_check": "2026-12-10T23:00:00+08:00",
+      "outbound": {
+        "certd": {
+          "up": false,
+          "state": "unavailable",
+          "message": "证书管理平台探测超时：context deadline exceeded",
+          "last_probe": "2026-12-10T12:47:59+08:00",
+          "latency_ms": 1850
+        },
+        "dingtalk": {
+          "up": true,
+          "state": "ok",
+          "message": "钉钉支路心跳正常",
+          "last_probe": "2026-12-10T12:48:00+08:00",
+          "latency_ms": 124
+        },
+        "traefik": {
+          "up": true,
+          "state": "ok",
+          "message": "边缘 TLS 全部匹配",
+          "last_probe": "2026-12-10T12:48:00+08:00",
+          "latency_ms": 182,
+          "domains": [
+            {"domain": "billing.example.com", "match": true, "served_fp": "sha256:8f61f7d4b0a78c42367c0e5f6f27c101e71b3c258977c5612a904f0f46c42a10"},
+            {"domain": "api.example.com", "match": true, "served_fp": "sha256:453424f454735794c88bfb445c2060ee944bb1122a967a339072b04d7e1025d2"}
+          ],
+          "matched": 2,
+          "total": 2
+        }
+      },
+      "discovery": {
+        "mode": "auto",
+        "candidates": 2,
+        "managed": 2,
+        "excluded": 0,
+        "undetermined": 0,
+        "discovered_at": "2026-12-10T12:48:00+08:00",
+        "degraded": false,
+        "error": "",
+        "excluded_candidates": [],
+        "undetermined_candidates": [],
+        "history": [
+          {
+            "time": "2026-12-10T12:48:00+08:00",
+            "action": "discovery",
+            "result": "success",
+            "detail": "集群发现不受证书管理平台外联失败影响",
+            "duration_ms": 41
+          }
+        ]
+      },
+      "runtime": {
+        "version": "v1.2.0-preview",
+        "start_time": "2026-12-10T08:00:00+08:00",
+        "uptime_seconds": 17280,
+        "last_cycle_duration_ms": 5120,
+        "phase_durations_ms": {
+          "discovery": 420,
+          "check": 1370,
+          "fetch": 1850,
+          "update": 810,
+          "verify": 670
+        },
+        "config_summary": {
+          "checkHour": 23,
+          "checkTZ": "Asia/Shanghai",
+          "renewDays": 15,
+          "port": 8080,
+          "deployType": "k3s",
+          "discoveryMode": "auto"
+        },
+        "cache_state": {
+          "cache_dir": "/var/lib/certloop/cache",
+          "files": [
+            {"name": "billing.example.com.pem", "size_bytes": 3184},
+            {"name": "api.example.com.pem", "size_bytes": 3272}
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "S5 钉钉未配置",
+    "status": {
+      "domains": [
+        {
+          "domain": "billing.example.com",
+          "certificate": {
+            "domain": "billing.example.com",
+            "subject": "CN=billing.example.com",
+            "issuer": "CN=Example Public CA",
+            "subject_full": {"commonName": "billing.example.com"},
+            "issuer_full": {"commonName": "Example Public CA"},
+            "not_before": "2026-10-15T00:00:00Z",
+            "not_before_display": "2026-10-15 08:00:00",
+            "not_after": "2027-01-13T00:00:00Z",
+            "not_after_display": "2027-01-13 08:00:00",
+            "days_remaining": 34,
+            "hours_remaining": 816,
+            "total_days": 90,
+            "elapsed_pct": 62.2,
+            "fingerprint_sha256": "sha256:8f61f7d4b0a78c42367c0e5f6f27c101e71b3c258977c5612a904f0f46c42a10",
+            "fingerprint_sha1": "sha1:b8716a6c113e957e31f725fb5f6b7be71c0042a1",
+            "serial_number": "1a2b3c4d5e6f7501",
+            "version": 3,
+            "signature_algorithm": "SHA256-RSA",
+            "public_key_type": "RSA",
+            "public_key_bits": 2048,
+            "key_usage": ["digital_signature", "key_encipherment"],
+            "ext_key_usage": ["server_auth"],
+            "is_ca": false,
+            "self_signed": false,
+            "san_list": [{"type": "dns", "value": "billing.example.com"}]
+          },
+          "last_check": "2026-12-10T12:49:00+08:00",
+          "last_renewal": {
+            "time": "2026-10-15T03:02:00+08:00",
+            "success": true,
+            "detail": "上次续期成功",
+            "duration_ms": 7350
+          },
+          "error": "",
+          "history": [
+            {
+              "time": "2026-12-10T12:49:00+08:00",
+              "action": "outbound",
+              "result": "skip",
+              "detail": "钉钉 Webhook 未配置，按非故障跳过",
+              "duration_ms": 0
+            },
+            {
+              "time": "2026-12-10T12:48:59+08:00",
+              "action": "check",
+              "result": "success",
+              "detail": "证书可读，剩余 34 天",
+              "duration_ms": 191
+            }
+          ],
+          "renew_days": 15,
+          "source": "auto:tlsstore",
+          "secret_name": "billing-tls",
+          "secret_namespace": "payments",
+          "certificate_source": "live",
+          "discovered_at": "2026-10-01T09:00:00+08:00"
+        },
+        {
+          "domain": "portal.example.com",
+          "certificate": {
+            "domain": "portal.example.com",
+            "subject": "CN=portal.example.com",
+            "issuer": "CN=Example Public CA",
+            "subject_full": {"commonName": "portal.example.com"},
+            "issuer_full": {"commonName": "Example Public CA"},
+            "not_before": "2026-10-03T00:00:00Z",
+            "not_before_display": "2026-10-03 08:00:00",
+            "not_after": "2027-01-01T00:00:00Z",
+            "not_after_display": "2027-01-01 08:00:00",
+            "days_remaining": 22,
+            "hours_remaining": 528,
+            "total_days": 90,
+            "elapsed_pct": 75.6,
+            "fingerprint_sha256": "sha256:39f5b22bc1b37f90c8e59b93d071efca530d26e1898859d424a4ba4601357078",
+            "fingerprint_sha1": "sha1:49eab3a26339f8c81dfdd150e19c45f725ce7a80",
+            "serial_number": "1a2b3c4d5e6f7502",
+            "version": 3,
+            "signature_algorithm": "SHA384-ECDSA",
+            "public_key_type": "ECDSA",
+            "public_key_bits": 384,
+            "key_usage": ["digital_signature"],
+            "ext_key_usage": ["server_auth"],
+            "is_ca": false,
+            "self_signed": false,
+            "san_list": [{"type": "dns", "value": "portal.example.com"}]
+          },
+          "last_check": "2026-12-10T12:49:01+08:00",
+          "last_renewal": {
+            "time": "2026-10-03T03:01:00+08:00",
+            "success": true,
+            "detail": "上次续期成功",
+            "duration_ms": 6120
+          },
+          "error": "",
+          "history": [
+            {
+              "time": "2026-12-10T12:49:01+08:00",
+              "action": "check",
+              "result": "success",
+              "detail": "证书可读，剩余 22 天",
+              "duration_ms": 203
+            }
+          ],
+          "renew_days": 15,
+          "source": "auto:ingress",
+          "secret_name": "portal-tls",
+          "secret_namespace": "web",
+          "certificate_source": "cache",
+          "discovered_at": "2026-10-01T09:00:02+08:00"
+        }
+      ],
+      "certd_connected": true,
+      "certd_message": "证书管理平台 API 主动探测成功",
+      "next_check": "2026-12-10T23:00:00+08:00",
+      "outbound": {
+        "certd": {
+          "up": true,
+          "state": "ok",
+          "message": "证书管理平台 API 响应正常",
+          "last_probe": "2026-12-10T12:49:00+08:00",
+          "latency_ms": 232
+        },
+        "dingtalk": {
+          "up": false,
+          "state": "not_configured",
+          "message": "未配置钉钉 Webhook，仅跳过通知支路",
+          "last_probe": "2026-12-10T12:49:00+08:00",
+          "latency_ms": 0
+        },
+        "traefik": {
+          "up": true,
+          "state": "ok",
+          "message": "边缘 TLS 全部匹配",
+          "last_probe": "2026-12-10T12:49:00+08:00",
+          "latency_ms": 169,
+          "domains": [
+            {"domain": "billing.example.com", "match": true, "served_fp": "sha256:8f61f7d4b0a78c42367c0e5f6f27c101e71b3c258977c5612a904f0f46c42a10"},
+            {"domain": "portal.example.com", "match": true, "served_fp": "sha256:39f5b22bc1b37f90c8e59b93d071efca530d26e1898859d424a4ba4601357078"}
+          ],
+          "matched": 2,
+          "total": 2
+        }
+      },
+      "discovery": {
+        "mode": "auto",
+        "candidates": 2,
+        "managed": 2,
+        "excluded": 0,
+        "undetermined": 0,
+        "discovered_at": "2026-12-10T12:49:00+08:00",
+        "degraded": false,
+        "error": "",
+        "excluded_candidates": [],
+        "undetermined_candidates": [],
+        "history": [
+          {
+            "time": "2026-12-10T12:49:00+08:00",
+            "action": "discovery",
+            "result": "success",
+            "detail": "自动发现正常",
+            "duration_ms": 40
+          }
+        ]
+      },
+      "runtime": {
+        "version": "v1.2.0-preview",
+        "start_time": "2026-12-10T08:00:00+08:00",
+        "uptime_seconds": 17340,
+        "last_cycle_duration_ms": 4410,
+        "phase_durations_ms": {
+          "discovery": 380,
+          "check": 1280,
+          "fetch": 420,
+          "update": 1820,
+          "verify": 510
+        },
+        "config_summary": {
+          "checkHour": 23,
+          "checkTZ": "Asia/Shanghai",
+          "renewDays": 15,
+          "port": 8080,
+          "deployType": "k3s",
+          "discoveryMode": "auto"
+        },
+        "cache_state": {
+          "cache_dir": "/var/lib/certloop/cache",
+          "files": [
+            {"name": "billing.example.com.pem", "size_bytes": 3184},
+            {"name": "portal.example.com.pem", "size_bytes": 3016}
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "S6 发现降级",
+    "status": {
+      "domains": [
+        {
+          "domain": "billing.example.com",
+          "certificate": {
+            "domain": "billing.example.com",
+            "subject": "CN=billing.example.com",
+            "issuer": "CN=Example Public CA",
+            "subject_full": {"commonName": "billing.example.com"},
+            "issuer_full": {"commonName": "Example Public CA"},
+            "not_before": "2026-10-15T00:00:00Z",
+            "not_before_display": "2026-10-15 08:00:00",
+            "not_after": "2027-01-13T00:00:00Z",
+            "not_after_display": "2027-01-13 08:00:00",
+            "days_remaining": 34,
+            "hours_remaining": 816,
+            "total_days": 90,
+            "elapsed_pct": 62.2,
+            "fingerprint_sha256": "sha256:8f61f7d4b0a78c42367c0e5f6f27c101e71b3c258977c5612a904f0f46c42a10",
+            "fingerprint_sha1": "sha1:b8716a6c113e957e31f725fb5f6b7be71c0042a1",
+            "serial_number": "1a2b3c4d5e6f7601",
+            "version": 3,
+            "signature_algorithm": "SHA256-RSA",
+            "public_key_type": "RSA",
+            "public_key_bits": 2048,
+            "key_usage": ["digital_signature", "key_encipherment"],
+            "ext_key_usage": ["server_auth"],
+            "is_ca": false,
+            "self_signed": false,
+            "san_list": [{"type": "dns", "value": "billing.example.com"}]
+          },
+          "last_check": "2026-12-10T12:50:00+08:00",
+          "last_renewal": {
+            "time": "2026-10-15T03:02:00+08:00",
+            "success": true,
+            "detail": "上次续期成功",
+            "duration_ms": 7350
+          },
+          "error": "",
+          "history": [
+            {
+              "time": "2026-12-10T12:50:00+08:00",
+              "action": "check",
+              "result": "success",
+              "detail": "证书可读，剩余 34 天",
+              "duration_ms": 193
+            }
+          ],
+          "renew_days": 15,
+          "source": "auto:tlsstore",
+          "secret_name": "billing-tls",
+          "secret_namespace": "payments",
+          "certificate_source": "live",
+          "discovered_at": "2026-10-01T09:00:00+08:00"
+        },
+        {
+          "domain": "portal.example.com",
+          "certificate": null,
+          "last_check": "2026-12-10T12:50:01+08:00",
+          "last_renewal": {
+            "time": "2026-10-03T03:01:00+08:00",
+            "success": false,
+            "detail": "本轮 Secret 读取失败，不作为续期成功事件",
+            "duration_ms": 6120
+          },
+          "error": "rbac_denied: ClusterRole certloop-target 未允许读取 Secret web/portal-tls",
+          "history": [
+            {
+              "time": "2026-12-10T12:50:01+08:00",
+              "action": "check",
+              "result": "failed",
+              "detail": "rbac_denied：需要为 web/portal-tls 追加 Secret 白名单",
+              "duration_ms": 1410
+            },
+            {
+              "time": "2026-12-10T12:50:00+08:00",
+              "action": "discovery",
+              "result": "failed",
+              "detail": "Ingress 发现部分命名空间读取失败",
+              "duration_ms": 1380
+            }
+          ],
+          "renew_days": 15,
+          "source": "auto:ingress",
+          "secret_name": "portal-tls",
+          "secret_namespace": "web",
+          "certificate_source": "cache",
+          "discovered_at": "2026-10-01T09:00:02+08:00"
+        },
+        {
+          "domain": "api.example.com",
+          "certificate": {
+            "domain": "api.example.com",
+            "subject": "CN=api.example.com",
+            "issuer": "CN=Example Internal CA",
+            "subject_full": {"commonName": "api.example.com"},
+            "issuer_full": {"commonName": "Example Internal CA"},
+            "not_before": "2026-09-29T00:00:00Z",
+            "not_before_display": "2026-09-29 08:00:00",
+            "not_after": "2026-12-28T00:00:00Z",
+            "not_after_display": "2026-12-28 08:00:00",
+            "days_remaining": 18,
+            "hours_remaining": 432,
+            "total_days": 90,
+            "elapsed_pct": 80,
+            "fingerprint_sha256": "sha256:8bd11f6a932dbd7f2e5c4946b84b9b92cafb34d50f85c74457187dfa82093657",
+            "fingerprint_sha1": "sha1:3f4db62210818c14ec2a9bd9d47ef1cc809a9bf9",
+            "serial_number": "1a2b3c4d5e6f7603",
+            "version": 3,
+            "signature_algorithm": "SHA256-RSA",
+            "public_key_type": "RSA",
+            "public_key_bits": 4096,
+            "key_usage": ["digital_signature", "key_encipherment"],
+            "ext_key_usage": ["server_auth"],
+            "is_ca": false,
+            "self_signed": false,
+            "san_list": [{"type": "dns", "value": "api.example.com"}]
+          },
+          "last_check": "2026-12-10T12:50:02+08:00",
+          "last_renewal": {
+            "time": "2026-09-29T03:00:30+08:00",
+            "success": true,
+            "detail": "上次续期成功",
+            "duration_ms": 8210
+          },
+          "error": "",
+          "history": [
+            {
+              "time": "2026-12-10T12:50:02+08:00",
+              "action": "check",
+              "result": "success",
+              "detail": "证书可读，剩余 18 天",
+              "duration_ms": 207
+            }
+          ],
+          "renew_days": 15,
+          "source": "auto:secret",
+          "secret_name": "api-tls",
+          "secret_namespace": "backend",
+          "certificate_source": "live",
+          "discovered_at": "2026-10-01T09:00:04+08:00"
+        }
+      ],
+      "certd_connected": true,
+      "certd_message": "证书管理平台 API 主动探测成功",
+      "next_check": "2026-12-10T23:00:00+08:00",
+      "outbound": {
+        "certd": {
+          "up": true,
+          "state": "ok",
+          "message": "证书管理平台 API 响应正常",
+          "last_probe": "2026-12-10T12:50:00+08:00",
+          "latency_ms": 247
+        },
+        "dingtalk": {
+          "up": true,
+          "state": "ok",
+          "message": "钉钉发现降级通知发送成功",
+          "last_probe": "2026-12-10T12:50:00+08:00",
+          "latency_ms": 137
+        },
+        "traefik": {
+          "up": false,
+          "state": "pending",
+          "message": "指纹待就绪，检查完成后可探测",
+          "last_probe": "2026-12-10T12:50:00+08:00",
+          "latency_ms": 205,
+          "domains": [
+            {"domain": "billing.example.com", "match": true, "served_fp": "sha256:8f61f7d4b0a78c42367c0e5f6f27c101e71b3c258977c5612a904f0f46c42a10"},
+            {"domain": "portal.example.com", "match": false, "error": "证书指纹待就绪"},
+            {"domain": "api.example.com", "match": true, "served_fp": "sha256:8bd11f6a932dbd7f2e5c4946b84b9b92cafb34d50f85c74457187dfa82093657"}
+          ],
+          "matched": 2,
+          "total": 3
+        }
+      },
+      "discovery": {
+        "mode": "auto",
+        "candidates": 4,
+        "managed": 3,
+        "excluded": 0,
+        "undetermined": 1,
+        "discovered_at": "2026-12-10T12:50:00+08:00",
+        "degraded": true,
+        "error": "部分命名空间 Ingress 读取失败；已保留上一轮纳管集合",
+        "excluded_candidates": [],
+        "undetermined_candidates": [
+          {
+            "domain": "unknown.example.com",
+            "secretName": "unknown-tls",
+            "secretNamespace": "staging",
+            "source": "auto:ingress",
+            "reason": "Secret 读取失败，等待下一轮重新判定"
+          }
+        ],
+        "history": [
+          {
+            "time": "2026-12-10T12:50:00+08:00",
+            "action": "discovery",
+            "result": "failed",
+            "detail": "发现降级：保留现有 3 个域名",
+            "duration_ms": 1380
+          }
+        ]
+      },
+      "runtime": {
+        "version": "v1.2.0-preview",
+        "start_time": "2026-12-10T08:00:00+08:00",
+        "uptime_seconds": 17400,
+        "last_cycle_duration_ms": 5580,
+        "phase_durations_ms": {
+          "discovery": 1380,
+          "check": 1410,
+          "fetch": 1120,
+          "update": 850,
+          "verify": 640
+        },
+        "config_summary": {
+          "checkHour": 23,
+          "checkTZ": "Asia/Shanghai",
+          "renewDays": 15,
+          "port": 8080,
+          "deployType": "k3s",
+          "discoveryMode": "auto"
+        },
+        "cache_state": {
+          "cache_dir": "/var/lib/certloop/cache",
+          "files": [
+            {"name": "billing.example.com.pem", "size_bytes": 3184},
+            {"name": "portal.example.com.pem", "size_bytes": 3016},
+            {"name": "api.example.com.pem", "size_bytes": 3272}
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "S7 边界态",
+    "status": {
+      "domains": [],
+      "certd_connected": null,
+      "certd_message": "证书管理平台未配置，不发起外联探测",
+      "next_check": "",
+      "outbound": {
+        "certd": {
+          "up": false,
+          "state": "not_configured",
+          "message": "证书管理平台未配置",
+          "last_probe": "",
+          "latency_ms": 0
+        },
+        "dingtalk": {
+          "up": false,
+          "state": "not_configured",
+          "message": "钉钉 Webhook 未配置",
+          "last_probe": "",
+          "latency_ms": 0
+        },
+        "traefik": {
+          "up": false,
+          "state": "not_configured",
+          "message": "未配置：无受管域名",
+          "last_probe": "",
+          "latency_ms": 0,
+          "domains": [],
+          "matched": 0,
+          "total": 0
+        }
+      },
+      "discovery": {
+        "mode": "off",
+        "candidates": 0,
+        "managed": 0,
+        "excluded": 0,
+        "undetermined": 0,
+        "discovered_at": "",
+        "degraded": false,
+        "error": "",
+        "excluded_candidates": [],
+        "undetermined_candidates": [],
+        "history": []
+      },
+      "runtime": {
+        "version": "v1.2.0-preview",
+        "start_time": "2026-12-10T12:50:00+08:00",
+        "uptime_seconds": 240,
+        "last_cycle_duration_ms": 0,
+        "phase_durations_ms": {
+          "discovery": 0,
+          "check": 0,
+          "fetch": 0,
+          "update": 0,
+          "verify": 0
+        },
+        "config_summary": {
+          "checkHour": 23,
+          "checkTZ": "Asia/Shanghai",
+          "renewDays": 15,
+          "port": 8080,
+          "deployType": "local",
+          "discoveryMode": "off"
+        },
+        "cache_state": {
+          "cache_dir": "",
+          "files": []
+        }
+      }
+    }
+  }
+]

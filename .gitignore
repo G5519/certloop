@@ -1,0 +1,31 @@
+# ── Build artifacts ──
+/certloop
+/certloop.exe
+/certd-deploy
+/certd-deploy.exe
+*.test
+*.out
+*.exe
+
+# ── IDE ──
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+
+# ── Temp ──
+/tmp/
+*.log
+
+# ── Go ──
+vendor/
+renewer
+mgmt
+mgmt-data/
+
+# ── Code intelligence ──
+.codegraph/

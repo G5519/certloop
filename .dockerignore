@@ -1,0 +1,39 @@
+# ── VCS ──
+.git
+.gitignore
+.gitattributes
+
+# ── Build artifacts (仅排除根目录下的二进制文件) ──
+/certloop
+/renewer
+/certd-deploy
+*.exe
+
+# ── IDE ──
+.vscode
+.idea
+*.swp
+*.swo
+
+# ── Docker self ──
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# ── Docs ──
+*.md
+README*
+
+# ── Tests ──
+*_test.go
+
+# ── Deploy (not needed for build; /xxx 只匹配根目录) ──
+/deploy/
+
+# ── Misc ──
+Makefile
+/tmp
+
+# ── 本地工具与配置（不参与镜像构建）──
+.codegraph/
+config.yaml
