@@ -39,6 +39,33 @@ Repository: [github.com/G5519/certloop](https://github.com/G5519/certloop)
 
 ![certloop dashboard — light](docs/screenshots/dashboard-light.png)
 
+## Environment & Compatibility
+
+This project is **designed for and production-verified on k3s + Traefik**.
+
+| Environment | Support | Notes |
+|---|---|---|
+| k3s + Traefik (v2/v3) | ✅ Full | TLSStore updates, three-source discovery, Traefik edge verification in link coverage |
+| Standard Kubernetes + Ingress | ⚠️ Degraded | `deployType: k8s` uses Ingress TLS updates; TLSStore updates and Traefik edge verification are unavailable (node explicitly shows "not probed") |
+| Other Ingress controllers (nginx etc.) | ❌ Not applicable | Discovery sources and Traefik semantics of link coverage are missing |
+
+**Caveats**:
+
+1. Traefik API group is auto-detected: `traefik.io/v1alpha1` (v3) first, with
+   fallback to `traefik.containo.us/v1alpha1` (v2) — both Traefik generations
+   bundled with k3s are covered;
+2. **Mutually exclusive with cert-manager**: managing the same Secret from both
+   tools causes them to overwrite each other — put cert-manager-managed Secrets
+   into `discovery.excludeSecrets`;
+3. **Edge TLS verification prerequisites**: managed domains must be publicly
+   resolvable, and the pod must be able to reach the domain's `:443`;
+4. **Platform binding writes are explicit-only**: TLSStore is only modified when
+   a domain entry explicitly sets `tlsStoreName`; default RBAC grants no write
+   access;
+5. The bundled IngressRoute/Middleware in the deploy manifest are Traefik-native
+   CRDs — convert them to your Ingress controller's resources if you run
+   something else.
+
 ## Quick start
 
 ### Container

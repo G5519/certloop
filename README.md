@@ -45,6 +45,29 @@
 每个环节都有数据与探针背书：证书管理平台连通性、钉钉 webhook 可用性、
 Secret 指纹一致性、边缘下发证书指纹匹配（`N/M 匹配`）。
 
+## 环境适用性
+
+本项目**为 k3s + Traefik 环境设计并在该环境生产验证**。
+
+| 环境 | 支持程度 | 说明 |
+|---|---|---|
+| k3s + Traefik（v2/v3） | ✅ 完整功能 | TLSStore 更新、三源自动发现、链路覆盖含 Traefik 边缘实测 |
+| 标准 Kubernetes + Ingress | ⚠️ 降级可用 | `deployType: k8s` 走 Ingress TLS 更新；TLSStore 更新与 Traefik 边缘实测不可用（节点显式标"未探测"） |
+| 其他 Ingress（nginx 等） | ❌ 不适用 | 发现源与链路覆盖的 Traefik 语义缺失 |
+
+**注意事项**：
+
+1. Traefik API group 自动适配：`traefik.io/v1alpha1`（v3）优先，回退
+   `traefik.containo.us/v1alpha1`（v2），k3s 内置 Traefik 两代均覆盖；
+2. **与 cert-manager 互斥**：两者同时管理同一 Secret 会互相覆盖——cert-manager
+   管理的 Secret 应加入 `discovery.excludeSecrets`；
+3. **边缘 TLS 实测前置条件**：纳管域名需公网可解析，且 Pod 内可访问该域名
+   `:443`（生产环境实测可达；内网-only 域名该探针将显示待就绪/不匹配）；
+4. **平台绑定写操作显式启用**：仅当域名条目显式配置 `tlsStoreName` 才修改
+   TLSStore，默认 RBAC 不授予写权限——防误写平台绑定；
+5. 部署清单中的 IngressRoute/Middleware 为 Traefik 原生 CRD，使用其他
+   Ingress Controller 时需自行转换为对应 Ingress 资源。
+
 ## 快速开始
 
 ### 容器
